@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { WelcomeMessagesInterface } from '../../core/interfaces/welcome-message.interface';
 import { WelcomeMessagesDumb } from '../../core/dumb/welcome-message.dumb';
+import { SplashService } from '../../core/services/splash.service';
 
 @Component({
   selector: 'app-splash-screen',
@@ -13,6 +14,7 @@ export class SplashScreenComponent implements OnInit {
   welcomeMessages: WelcomeMessagesInterface[];
   welcomeText:string = "Bem vindo";
   indexInteval:number = 0;
+  splashService = inject(SplashService);
 
   constructor() {
     this.welcomeMessages = WelcomeMessagesDumb.welcomeMessages
@@ -31,6 +33,7 @@ export class SplashScreenComponent implements OnInit {
 
       if (this.indexInteval === this.welcomeMessages.length) {
         clearInterval(intervalId);
+        this.splashService.hideSplash();
       }
 
     }, 200);
