@@ -1,7 +1,11 @@
-<ng-container *ngIf="splashState">
+<ng-container *ngIf="splashState; else mainContent">
   <app-splash-screen></app-splash-screen>
 </ng-container>
 
-<!-- <div class="header"></div>
-<div class="content"></div>
-<div class="footer"></div> -->
+<ng-template #mainContent>
+  <div class="page">
+    <app-header></app-header>
+    <div class="content"></div>
+    <div class="footer"></div>
+  </div>
+</ng-template>

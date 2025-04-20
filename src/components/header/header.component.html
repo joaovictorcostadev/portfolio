@@ -1,0 +1,33 @@
+<nav class="nav">
+
+  <div class="name">
+    <a href=""> {{name}} </a>
+  </div>
+
+  <ul class="nav-list">
+
+    <li>
+      <a class="nav-item" href="">Home</a>
+    </li>
+
+    <li>
+      <a class="nav-item" href="">Experience</a>
+    </li>
+
+    <li>
+      <a class="nav-item" href="">Projects</a>
+    </li>
+
+    <li>
+      <a class="nav-item" href="">Contact</a>
+    </li>
+
+    <li>
+      <button class="mode-btn" (click)="setUserMode()">
+        <i [ngClass]="darkMode ? ['fa-solid', 'fa-sun'] : ['fa-solid', 'fa-moon']"></i>
+      </button>
+    </li>
+
+  </ul>
+
+</nav>

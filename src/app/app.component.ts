@@ -2,10 +2,11 @@ import { Component, inject } from '@angular/core';
 import { SplashScreenComponent } from "../components/splash-screen/splash-screen.component";
 import { SplashService } from '../core/services/splash.service';
 import { CommonModule } from '@angular/common';
+import { HeaderComponent } from '../components/header/header.component';
 
 @Component({
   selector: 'app-root',
-  imports: [SplashScreenComponent, CommonModule],
+  imports: [SplashScreenComponent, CommonModule, HeaderComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })

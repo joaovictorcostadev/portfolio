@@ -1,6 +1,17 @@
 :root{
+
   --primary-color: #0a0118;
-  --secondary-color: #00C9A9;
+  --secondary-color: #00c89e;
   --text-color: #ffffff;
   --font-size: 1rem;
+  --border-color:
+
+  .light{
+    --primary-color: #ffffff;
+    --secondary-color: #00c89e;
+    --text-color: #0a0118;
+    --font-size: 1rem;
+    --border-color: #0a0118;
+  }
+
 }
