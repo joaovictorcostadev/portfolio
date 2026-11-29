@@ -1,5 +1,16 @@
 export type Language = 'pt' | 'en';
 
+export interface ExperienceItem {
+  id: string;
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  current?: boolean;
+  highlights: string[];
+  technologies: string[];
+}
+
 export interface TranslationContent {
   header: {
     nav: {
@@ -36,5 +47,12 @@ export interface TranslationContent {
       infraLabel: string;
       infraValue: string;
     };
+  };
+  experience: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    currentBadge: string;
+    items: ExperienceItem[];
   };
 }

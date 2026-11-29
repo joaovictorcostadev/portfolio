@@ -1,0 +1,56 @@
+<section id="experience" class="experience">
+  <div class="experience-container">
+    <div class="section-header">
+      <span class="eyebrow">{{ t().experience.eyebrow }}</span>
+      <h2 class="section-title">{{ t().experience.title }}</h2>
+      <p class="section-subtitle">{{ t().experience.subtitle }}</p>
+    </div>
+
+    <div class="timeline">
+      @for (item of t().experience.items; track item.id) {
+        <article class="timeline-item" [class.is-current]="item.current">
+          <div class="timeline-marker" aria-hidden="true">
+            <span class="marker-dot"></span>
+          </div>
+
+          <div class="experience-card">
+            <header class="card-top">
+              <div class="role-company">
+                <div class="role-row">
+                  <h3 class="role">{{ item.role }}</h3>
+                  @if (item.current) {
+                    <span class="current-badge">{{ t().experience.currentBadge }}</span>
+                  }
+                </div>
+                <span class="company">{{ item.company }}</span>
+              </div>
+
+              <div class="meta">
+                <span class="period">
+                  <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                  {{ item.period }}
+                </span>
+                <span class="location">
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  {{ item.location }}
+                </span>
+              </div>
+            </header>
+
+            <ul class="highlights">
+              @for (highlight of item.highlights; track $index) {
+                <li>{{ highlight }}</li>
+              }
+            </ul>
+
+            <ul class="tech-list">
+              @for (tech of item.technologies; track tech) {
+                <li class="tech-badge">{{ tech }}</li>
+              }
+            </ul>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

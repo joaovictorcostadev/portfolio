@@ -4,12 +4,13 @@ import { SplashService } from '../core/services/splash.service';
 import { CommonModule } from '@angular/common';
 import { HeaderComponent } from '../components/header/header.component';
 import { PresentationComponent } from '../components/presentation/presentation.component';
+import { ExperienceComponent } from '../components/experience/experience.component';
 import { ThemeService } from '../core/services/theme.service';
 import { LanguageService } from '../core/services/language.service';
 
 @Component({
   selector: 'app-root',
-  imports: [SplashScreenComponent, CommonModule, HeaderComponent, PresentationComponent],
+  imports: [SplashScreenComponent, CommonModule, HeaderComponent, PresentationComponent, ExperienceComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
