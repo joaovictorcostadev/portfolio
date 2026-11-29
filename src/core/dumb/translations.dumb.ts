@@ -122,6 +122,48 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         },
       ],
     },
+    projects: {
+      eyebrow: 'Portfólio',
+      title: 'Principais Projetos',
+      subtitle: 'Soluções web desenvolvidas do layout à publicação em produção.',
+      visitLabel: 'Acessar projeto',
+      items: [
+        {
+          id: 'pequi-shorter',
+          title: 'Pequi Shorter',
+          category: 'Aplicação Web · Encurtador de Links',
+          description:
+            'Encurtador de URLs prático que permite gerar links curtos instantaneamente, definir códigos personalizados e gerenciar links com conta de usuário.',
+          image: 'images/projects/pequi-shorter.png',
+          imageAlt: 'Preview do projeto Pequi Shorter',
+          url: 'https://pequi-shorter.joaovictorcosta.com.br/',
+          badge: 'Mais recente',
+          tags: ['URLs Personalizadas', 'Sem Login Rápido', 'Gestão de Links'],
+        },
+        {
+          id: 'psiraquel-nunes',
+          title: 'Psicóloga Raquel Nunes',
+          category: 'Landing Page Institucional',
+          description:
+            'Site institucional para psicoterapia voltada a mulheres, com identidade visual acolhedora, seções informativas e agendamento direto via WhatsApp.',
+          image: 'images/projects/psiraquel-nunes.png',
+          imageAlt: 'Preview do site Psicóloga Raquel Nunes',
+          url: 'https://psiraquelnunes.com.br/',
+          tags: ['Landing Page', 'UI Acolhedora', 'Agendamento WhatsApp'],
+        },
+        {
+          id: 'vertical-treinamentos',
+          title: 'Vertical Treinamentos',
+          category: 'Link Hub Personalizado',
+          description:
+            'Página centralizadora de links estilo Linktree para conectar alunos e empresas ao WhatsApp oficial, site, plataforma EAD, endereço e Instagram.',
+          image: 'images/projects/vertical-treinamentos.png',
+          imageAlt: 'Preview da página de links Vertical Treinamentos',
+          url: 'https://vertical-treinamentos-links.web.app/',
+          tags: ['Link Tree', 'Firebase Hosting', 'Mobile-First'],
+        },
+      ],
+    },
   },
   en: {
     header: {
@@ -241,6 +283,48 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
             'Data Studio',
             'Git',
           ],
+        },
+      ],
+    },
+    projects: {
+      eyebrow: 'Selected Work',
+      title: 'Key Projects',
+      subtitle: 'Web solutions built from design to production deployment.',
+      visitLabel: 'Visit project',
+      items: [
+        {
+          id: 'pequi-shorter',
+          title: 'Pequi Shorter',
+          category: 'Web App · URL Shortener',
+          description:
+            'Fast URL shortener allowing instant link creation without sign-in, custom short codes, and user accounts for link management.',
+          image: 'images/projects/pequi-shorter.png',
+          imageAlt: 'Pequi Shorter project preview',
+          url: 'https://pequi-shorter.joaovictorcosta.com.br/',
+          badge: 'Latest',
+          tags: ['Custom Slugs', 'Instant Shortening', 'Link Management'],
+        },
+        {
+          id: 'psiraquel-nunes',
+          title: 'Psicóloga Raquel Nunes',
+          category: 'Institutional Landing Page',
+          description:
+            'Institutional website for women-focused psychotherapy, featuring a warm visual identity, structured sections, and direct WhatsApp scheduling.',
+          image: 'images/projects/psiraquel-nunes.png',
+          imageAlt: 'Psicóloga Raquel Nunes website preview',
+          url: 'https://psiraquelnunes.com.br/',
+          tags: ['Landing Page', 'Clean UI', 'WhatsApp CTA'],
+        },
+        {
+          id: 'vertical-treinamentos',
+          title: 'Vertical Treinamentos',
+          category: 'Custom Link Hub',
+          description:
+            'Custom Linktree-style hub connecting students and companies to official WhatsApp support, website, e-learning platform, address, and Instagram.',
+          image: 'images/projects/vertical-treinamentos.png',
+          imageAlt: 'Vertical Treinamentos link hub preview',
+          url: 'https://vertical-treinamentos-links.web.app/',
+          tags: ['Link Hub', 'Firebase Hosting', 'Mobile-First'],
         },
       ],
     },

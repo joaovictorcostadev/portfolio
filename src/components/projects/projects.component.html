@@ -1,0 +1,57 @@
+<section id="projects" class="projects">
+  <div class="projects-container">
+    <div class="section-header">
+      <span class="eyebrow">{{ t().projects.eyebrow }}</span>
+      <h2 class="section-title">{{ t().projects.title }}</h2>
+      <p class="section-subtitle">{{ t().projects.subtitle }}</p>
+    </div>
+
+    <div class="projects-grid">
+      @for (project of t().projects.items; track project.id) {
+        <article class="project-card">
+          <a
+            class="preview-link"
+            [href]="project.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="project.title"
+          >
+            <img
+              class="preview-image"
+              [src]="project.image"
+              [alt]="project.imageAlt"
+              loading="lazy"
+            />
+            @if (project.badge) {
+              <span class="project-badge">{{ project.badge }}</span>
+            }
+          </a>
+
+          <div class="card-body">
+            <span class="project-category">{{ project.category }}</span>
+            <h3 class="project-title">{{ project.title }}</h3>
+            <p class="project-description">{{ project.description }}</p>
+
+            <ul class="tag-list">
+              @for (tag of project.tags; track tag) {
+                <li class="tag-badge">{{ tag }}</li>
+              }
+            </ul>
+
+            <div class="card-footer">
+              <a
+                class="visit-btn"
+                [href]="project.url"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{{ t().projects.visitLabel }}</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

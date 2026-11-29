@@ -5,12 +5,13 @@ import { CommonModule } from '@angular/common';
 import { HeaderComponent } from '../components/header/header.component';
 import { PresentationComponent } from '../components/presentation/presentation.component';
 import { ExperienceComponent } from '../components/experience/experience.component';
+import { ProjectsComponent } from '../components/projects/projects.component';
 import { ThemeService } from '../core/services/theme.service';
 import { LanguageService } from '../core/services/language.service';
 
 @Component({
   selector: 'app-root',
-  imports: [SplashScreenComponent, CommonModule, HeaderComponent, PresentationComponent, ExperienceComponent],
+  imports: [SplashScreenComponent, CommonModule, HeaderComponent, PresentationComponent, ExperienceComponent, ProjectsComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })

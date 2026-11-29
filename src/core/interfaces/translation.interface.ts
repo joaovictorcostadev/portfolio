@@ -11,6 +11,18 @@ export interface ExperienceItem {
   technologies: string[];
 }
 
+export interface ProjectItem {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  url: string;
+  badge?: string;
+  tags: string[];
+}
+
 export interface TranslationContent {
   header: {
     nav: {
@@ -54,5 +66,12 @@ export interface TranslationContent {
     subtitle: string;
     currentBadge: string;
     items: ExperienceItem[];
+  };
+  projects: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    visitLabel: string;
+    items: ProjectItem[];
   };
 }
