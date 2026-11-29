@@ -1,5 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Language } from '../../core/interfaces/translation.interface';
+import { LanguageService } from '../../core/services/language.service';
+import { ThemeService } from '../../core/services/theme.service';
 
 @Component({
   selector: 'app-header',
@@ -9,11 +12,20 @@ import { Component } from '@angular/core';
 })
 export class HeaderComponent {
 
-  name:string = '<João Victor Costa />';
-  darkMode:boolean = true;
+  private readonly themeService = inject(ThemeService);
+  private readonly languageService = inject(LanguageService);
 
-  setUserMode() {
-    this.darkMode = !this.darkMode;
+  name:string = '<João Victor Costa />';
+  readonly darkMode = this.themeService.isDarkMode;
+  readonly currentLanguage = this.languageService.currentLanguage;
+  readonly t = this.languageService.translations;
+
+  setUserMode(): void {
+    this.themeService.toggleTheme();
+  }
+
+  setLanguage(language: Language): void {
+    this.languageService.setLanguage(language);
   }
 
 }

@@ -3,6 +3,8 @@ import { SplashScreenComponent } from "../components/splash-screen/splash-screen
 import { SplashService } from '../core/services/splash.service';
 import { CommonModule } from '@angular/common';
 import { HeaderComponent } from '../components/header/header.component';
+import { ThemeService } from '../core/services/theme.service';
+import { LanguageService } from '../core/services/language.service';
 
 @Component({
   selector: 'app-root',
@@ -16,6 +18,8 @@ export class AppComponent {
 
   splashState:boolean = true;
   splashService = inject(SplashService);
+  private readonly themeService = inject(ThemeService);
+  private readonly languageService = inject(LanguageService);
 
   constructor() {
     this.splashService.getSplashVisibility().subscribe((state) => {

@@ -7,25 +7,57 @@
   <ul class="nav-list">
 
     <li>
-      <a class="nav-item" href="">Home</a>
+      <a class="nav-item" href="">{{ t().header.nav.home }}</a>
     </li>
 
     <li>
-      <a class="nav-item" href="">Experience</a>
+      <a class="nav-item" href="">{{ t().header.nav.experience }}</a>
     </li>
 
     <li>
-      <a class="nav-item" href="">Projects</a>
+      <a class="nav-item" href="">{{ t().header.nav.projects }}</a>
     </li>
 
     <li>
-      <a class="nav-item" href="">Contact</a>
+      <a class="nav-item" href="">{{ t().header.nav.contact }}</a>
     </li>
 
-    <li>
-      <button class="mode-btn" (click)="setUserMode()">
-        <i [ngClass]="darkMode ? ['fa-solid', 'fa-sun'] : ['fa-solid', 'fa-moon']"></i>
+    <li class="controls">
+      <button
+        type="button"
+        class="mode-btn"
+        (click)="setUserMode()"
+        [attr.aria-label]="darkMode() ? t().header.actions.switchToLightMode : t().header.actions.switchToDarkMode"
+        [title]="darkMode() ? t().header.actions.switchToLightMode : t().header.actions.switchToDarkMode"
+      >
+        <i [ngClass]="darkMode() ? ['fa-solid', 'fa-sun'] : ['fa-solid', 'fa-moon']"></i>
       </button>
+
+      <div class="lang-switcher">
+        <button
+          type="button"
+          class="lang-btn"
+          [class.active]="currentLanguage() === 'pt'"
+          (click)="setLanguage('pt')"
+          [attr.aria-label]="t().header.actions.switchToPortuguese"
+          [attr.aria-pressed]="currentLanguage() === 'pt'"
+          [title]="t().header.actions.switchToPortuguese"
+        >
+          <img src="images/flags/brasil.png" alt="Português" />
+        </button>
+
+        <button
+          type="button"
+          class="lang-btn"
+          [class.active]="currentLanguage() === 'en'"
+          (click)="setLanguage('en')"
+          [attr.aria-label]="t().header.actions.switchToEnglish"
+          [attr.aria-pressed]="currentLanguage() === 'en'"
+          [title]="t().header.actions.switchToEnglish"
+        >
+          <img src="images/flags/eua.png" alt="English" />
+        </button>
+      </div>
     </li>
 
   </ul>
