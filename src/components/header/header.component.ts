@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Language } from '../../core/interfaces/translation.interface';
 import { LanguageService } from '../../core/services/language.service';
 import { ThemeService } from '../../core/services/theme.service';
@@ -19,6 +19,7 @@ export class HeaderComponent {
   readonly darkMode = this.themeService.isDarkMode;
   readonly currentLanguage = this.languageService.currentLanguage;
   readonly t = this.languageService.translations;
+  readonly isMenuOpen = signal(false);
 
   setUserMode(): void {
     this.themeService.toggleTheme();
@@ -26,6 +27,14 @@ export class HeaderComponent {
 
   setLanguage(language: Language): void {
     this.languageService.setLanguage(language);
+  }
+
+  toggleMenu(): void {
+    this.isMenuOpen.update((open) => !open);
+  }
+
+  closeMenu(): void {
+    this.isMenuOpen.set(false);
   }
 
 }

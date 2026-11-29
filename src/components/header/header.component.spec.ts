@@ -54,4 +54,25 @@ describe('HeaderComponent', () => {
       .map((el) => el.textContent?.trim());
     expect(navItems).toEqual(['Início', 'Experiência', 'Projetos', 'Contato']);
   });
+
+  it('should toggle and close mobile navigation menu', () => {
+    const toggleBtn = fixture.nativeElement.querySelector('.menu-toggle') as HTMLButtonElement;
+    const navList = fixture.nativeElement.querySelector('.nav-list') as HTMLUListElement;
+
+    expect(component.isMenuOpen()).toBeFalse();
+    expect(navList.classList.contains('open')).toBeFalse();
+
+    toggleBtn.click();
+    fixture.detectChanges();
+
+    expect(component.isMenuOpen()).toBeTrue();
+    expect(navList.classList.contains('open')).toBeTrue();
+
+    const firstNavItem = fixture.nativeElement.querySelector('.nav-item') as HTMLAnchorElement;
+    firstNavItem.click();
+    fixture.detectChanges();
+
+    expect(component.isMenuOpen()).toBeFalse();
+    expect(navList.classList.contains('open')).toBeFalse();
+  });
 });

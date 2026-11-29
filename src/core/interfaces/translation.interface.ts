@@ -36,6 +36,8 @@ export interface TranslationContent {
       switchToDarkMode: string;
       switchToPortuguese: string;
       switchToEnglish: string;
+      openMenu: string;
+      closeMenu: string;
     };
   };
   presentation: {

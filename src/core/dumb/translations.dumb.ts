@@ -14,6 +14,8 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         switchToDarkMode: 'Ativar modo escuro',
         switchToPortuguese: 'Mudar idioma para Português',
         switchToEnglish: 'Mudar idioma para Inglês',
+        openMenu: 'Abrir menu de navegação',
+        closeMenu: 'Fechar menu de navegação',
       },
     },
     presentation: {
@@ -204,6 +206,8 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         switchToDarkMode: 'Switch to dark mode',
         switchToPortuguese: 'Switch language to Portuguese',
         switchToEnglish: 'Switch language to English',
+        openMenu: 'Open navigation menu',
+        closeMenu: 'Close navigation menu',
       },
     },
     presentation: {

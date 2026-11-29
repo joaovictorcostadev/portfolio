@@ -1,60 +1,93 @@
-.nav{
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   width: 100%;
-  min-height: 60px;
-  padding: 0.5rem 1.5rem;
-  box-sizing: border-box;
+  background-color: var(--primary-color);
   border-bottom: 1px solid var(--secondary-color);
+  transition: background-color 0.3s ease;
+}
 
-  .name{
-    width: max-content;
+.nav {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1120px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 0.65rem 1.5rem;
+  box-sizing: border-box;
+
+  .name {
+    flex-shrink: 0;
     align-content: center;
 
-    a{
-      font-size: 1.5rem;
+    a {
+      font-size: clamp(1.05rem, 2.5vw, 1.4rem);
       font-weight: 600;
-      opacity: 0.8;
+      opacity: 0.88;
       text-decoration: none;
       color: var(--text-color);
+      white-space: nowrap;
     }
   }
 
-
-  .nav-list{
-    display: flex;
-    flex-wrap: wrap;
+  .menu-toggle {
+    display: none;
+    align-items: center;
     justify-content: center;
-    gap: 2.5rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--surface-border-color);
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    font-size: 1.15rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      border-color: var(--secondary-color);
+      color: var(--secondary-color);
+    }
+  }
+
+  .nav-list {
+    display: flex;
+    justify-content: flex-end;
+    gap: 2.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
     align-items: center;
 
-    .nav-item{
-      font-size: 1.2rem;
+    .nav-item {
+      font-size: 1.05rem;
       font-weight: 500;
-      opacity: 0.8;
+      opacity: 0.85;
       text-decoration: none;
       color: var(--text-color);
       cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.25s ease-in-out, opacity 0.25s ease-in-out;
 
-      &:hover{
+      &:hover {
+        opacity: 1;
         color: var(--secondary-color);
-        transition: all 0.3s ease-in-out;
       }
     }
 
-    .controls{
+    .controls {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1.1rem;
     }
 
-    .mode-btn{
+    .mode-btn {
       border: none;
       background: none;
       padding: 0.25rem;
@@ -63,24 +96,23 @@
       align-items: center;
       justify-content: center;
 
-      i{
+      i {
         color: var(--text-color);
         font-size: 1.2rem;
         transition: color 0.3s ease-in-out;
       }
 
-      &:hover i{
+      &:hover i {
         color: var(--secondary-color);
       }
-
     }
 
-    .lang-switcher{
+    .lang-switcher {
       display: flex;
       align-items: center;
       gap: 0.5rem;
 
-      .lang-btn{
+      .lang-btn {
         border: 2px solid transparent;
         border-radius: 50%;
         background: none;
@@ -92,7 +124,7 @@
         opacity: 0.45;
         transition: opacity 0.2s ease-in-out, border-color 0.2s ease-in-out, transform 0.2s ease-in-out;
 
-        img{
+        img {
           width: 22px;
           height: 22px;
           object-fit: contain;
@@ -100,15 +132,60 @@
           border-radius: 50%;
         }
 
-        &:hover{
+        &:hover {
           opacity: 0.85;
           transform: scale(1.05);
         }
 
-        &.active{
+        &.active {
           opacity: 1;
           border-color: var(--secondary-color);
         }
+      }
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .nav {
+    padding: 0.65rem 1.25rem;
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+
+    .nav-list {
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: var(--primary-color);
+      border-top: 1px solid var(--surface-border-color);
+      border-bottom: 1px solid var(--secondary-color);
+      padding: 0.5rem 1.25rem 1.15rem;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+
+      &.open {
+        display: flex;
+      }
+
+      li:not(.controls) {
+        border-bottom: 1px solid var(--surface-border-color);
+      }
+
+      .nav-item {
+        display: block;
+        padding: 0.85rem 0.25rem;
+        font-size: 1.05rem;
+      }
+
+      .controls {
+        padding-top: 0.95rem;
+        justify-content: space-between;
       }
     }
   }

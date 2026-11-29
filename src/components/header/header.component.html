@@ -1,65 +1,73 @@
-<nav class="nav">
+<header class="header">
+  <nav class="nav" aria-label="Primary">
+    <div class="name">
+      <a href="#home" (click)="closeMenu()">{{ name }}</a>
+    </div>
 
-  <div class="name">
-    <a href="#home"> {{name}} </a>
-  </div>
+    <button
+      type="button"
+      class="menu-toggle"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen()"
+      [attr.aria-label]="isMenuOpen() ? t().header.actions.closeMenu : t().header.actions.openMenu"
+    >
+      <i [class]="isMenuOpen() ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'" aria-hidden="true"></i>
+    </button>
 
-  <ul class="nav-list">
+    <ul class="nav-list" [class.open]="isMenuOpen()">
+      <li>
+        <a class="nav-item" href="#home" (click)="closeMenu()">{{ t().header.nav.home }}</a>
+      </li>
 
-    <li>
-      <a class="nav-item" href="#home">{{ t().header.nav.home }}</a>
-    </li>
+      <li>
+        <a class="nav-item" href="#experience" (click)="closeMenu()">{{ t().header.nav.experience }}</a>
+      </li>
 
-    <li>
-      <a class="nav-item" href="#experience">{{ t().header.nav.experience }}</a>
-    </li>
+      <li>
+        <a class="nav-item" href="#projects" (click)="closeMenu()">{{ t().header.nav.projects }}</a>
+      </li>
 
-    <li>
-      <a class="nav-item" href="#projects">{{ t().header.nav.projects }}</a>
-    </li>
+      <li>
+        <a class="nav-item" href="#contact" (click)="closeMenu()">{{ t().header.nav.contact }}</a>
+      </li>
 
-    <li>
-      <a class="nav-item" href="#contact">{{ t().header.nav.contact }}</a>
-    </li>
-
-    <li class="controls">
-      <button
-        type="button"
-        class="mode-btn"
-        (click)="setUserMode()"
-        [attr.aria-label]="darkMode() ? t().header.actions.switchToLightMode : t().header.actions.switchToDarkMode"
-        [title]="darkMode() ? t().header.actions.switchToLightMode : t().header.actions.switchToDarkMode"
-      >
-        <i [ngClass]="darkMode() ? ['fa-solid', 'fa-sun'] : ['fa-solid', 'fa-moon']"></i>
-      </button>
-
-      <div class="lang-switcher">
+      <li class="controls">
         <button
           type="button"
-          class="lang-btn"
-          [class.active]="currentLanguage() === 'pt'"
-          (click)="setLanguage('pt')"
-          [attr.aria-label]="t().header.actions.switchToPortuguese"
-          [attr.aria-pressed]="currentLanguage() === 'pt'"
-          [title]="t().header.actions.switchToPortuguese"
+          class="mode-btn"
+          (click)="setUserMode()"
+          [attr.aria-label]="darkMode() ? t().header.actions.switchToLightMode : t().header.actions.switchToDarkMode"
+          [title]="darkMode() ? t().header.actions.switchToLightMode : t().header.actions.switchToDarkMode"
         >
-          <img src="images/flags/brasil.png" alt="Português" />
+          <i [ngClass]="darkMode() ? ['fa-solid', 'fa-sun'] : ['fa-solid', 'fa-moon']"></i>
         </button>
 
-        <button
-          type="button"
-          class="lang-btn"
-          [class.active]="currentLanguage() === 'en'"
-          (click)="setLanguage('en')"
-          [attr.aria-label]="t().header.actions.switchToEnglish"
-          [attr.aria-pressed]="currentLanguage() === 'en'"
-          [title]="t().header.actions.switchToEnglish"
-        >
-          <img src="images/flags/eua.png" alt="English" />
-        </button>
-      </div>
-    </li>
+        <div class="lang-switcher">
+          <button
+            type="button"
+            class="lang-btn"
+            [class.active]="currentLanguage() === 'pt'"
+            (click)="setLanguage('pt')"
+            [attr.aria-label]="t().header.actions.switchToPortuguese"
+            [attr.aria-pressed]="currentLanguage() === 'pt'"
+            [title]="t().header.actions.switchToPortuguese"
+          >
+            <img src="images/flags/brasil.png" alt="Português" />
+          </button>
 
-  </ul>
-
-</nav>
+          <button
+            type="button"
+            class="lang-btn"
+            [class.active]="currentLanguage() === 'en'"
+            (click)="setLanguage('en')"
+            [attr.aria-label]="t().header.actions.switchToEnglish"
+            [attr.aria-pressed]="currentLanguage() === 'en'"
+            [title]="t().header.actions.switchToEnglish"
+          >
+            <img src="images/flags/eua.png" alt="English" />
+          </button>
+        </div>
+      </li>
+    </ul>
+  </nav>
+</header>
