@@ -1,0 +1,69 @@
+<section id="home" class="presentation">
+  <div class="presentation-container">
+    <div class="presentation-main">
+      <span class="greeting">{{ t().presentation.greeting }}</span>
+      <h1 class="title">{{ profile.name }}</h1>
+      <p class="role">{{ t().presentation.role }}</p>
+
+      <div class="bio">
+        @for (paragraph of t().presentation.paragraphs; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+      </div>
+
+      <div class="stack-section">
+        <span class="stack-label">{{ t().presentation.stackLabel }}</span>
+        <ul class="stack-list">
+          @for (tech of profile.techStack; track tech) {
+            <li class="stack-badge">{{ tech }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="actions">
+        @for (link of profile.socialLinks; track link.id) {
+          <a
+            class="social-btn"
+            [class.primary]="link.id === 'whatsapp'"
+            [href]="link.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i [class]="link.iconClass" aria-hidden="true"></i>
+            <span>{{ t().presentation.cta[link.labelKey] }}</span>
+          </a>
+        }
+      </div>
+    </div>
+
+    <aside class="profile-card" [attr.aria-label]="t().presentation.card.title">
+      <div class="card-header">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <span class="card-title">{{ t().presentation.card.title }}</span>
+      </div>
+
+      <dl class="card-body">
+        <div class="card-row">
+          <dt>{{ t().presentation.card.educationLabel }}</dt>
+          <dd>{{ t().presentation.card.educationValue }}</dd>
+        </div>
+        <div class="card-row">
+          <dt>{{ t().presentation.card.platformsLabel }}</dt>
+          <dd>{{ t().presentation.card.platformsValue }}</dd>
+        </div>
+        <div class="card-row">
+          <dt>{{ t().presentation.card.focusLabel }}</dt>
+          <dd>{{ t().presentation.card.focusValue }}</dd>
+        </div>
+        <div class="card-row">
+          <dt>{{ t().presentation.card.infraLabel }}</dt>
+          <dd>{{ t().presentation.card.infraValue }}</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
