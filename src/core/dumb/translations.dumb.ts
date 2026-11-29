@@ -164,6 +164,32 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         },
       ],
     },
+    contact: {
+      eyebrow: 'Vamos conversar',
+      title: 'Contato',
+      subtitle:
+        'Aberto a novos projetos, oportunidades e parcerias. Escolha o canal mais prático para falar comigo:',
+      email: {
+        label: 'E-mail',
+        hint: 'Envie uma mensagem detalhada diretamente para minha caixa de entrada.',
+        action: 'Enviar e-mail',
+        copy: 'Copiar e-mail',
+        copied: 'Copiado!',
+      },
+      whatsapp: {
+        label: 'WhatsApp',
+        hint: 'Conversa direta e resposta rápida para projetos e alinhamentos.',
+        action: 'Chamar no WhatsApp',
+      },
+      linkedin: {
+        label: 'LinkedIn',
+        hint: 'Acompanhe minha trajetória profissional e conecte-se comigo.',
+        action: 'Acessar LinkedIn',
+      },
+    },
+    footer: {
+      rights: 'Desenvolvido por João Victor Costa.',
+    },
   },
   en: {
     header: {
@@ -327,6 +353,32 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           tags: ['Link Hub', 'Firebase Hosting', 'Mobile-First'],
         },
       ],
+    },
+    contact: {
+      eyebrow: 'Get in Touch',
+      title: 'Contact',
+      subtitle:
+        "Open to new projects, opportunities, and collaborations. Reach out through whichever channel works best for you:",
+      email: {
+        label: 'Email',
+        hint: 'Send a detailed message straight to my inbox.',
+        action: 'Send email',
+        copy: 'Copy email',
+        copied: 'Copied!',
+      },
+      whatsapp: {
+        label: 'WhatsApp',
+        hint: 'Direct and quick conversation for projects and inquiries.',
+        action: 'Chat on WhatsApp',
+      },
+      linkedin: {
+        label: 'LinkedIn',
+        hint: 'Follow my professional journey and connect with me.',
+        action: 'Visit LinkedIn',
+      },
+    },
+    footer: {
+      rights: 'Built by João Victor Costa.',
     },
   },
 };

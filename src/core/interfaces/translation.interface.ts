@@ -74,4 +74,29 @@ export interface TranslationContent {
     visitLabel: string;
     items: ProjectItem[];
   };
+  contact: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    email: {
+      label: string;
+      hint: string;
+      action: string;
+      copy: string;
+      copied: string;
+    };
+    whatsapp: {
+      label: string;
+      hint: string;
+      action: string;
+    };
+    linkedin: {
+      label: string;
+      hint: string;
+      action: string;
+    };
+  };
+  footer: {
+    rights: string;
+  };
 }

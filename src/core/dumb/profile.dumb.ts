@@ -2,6 +2,9 @@ import { SocialLink } from '../interfaces/profile.interface';
 
 export const PROFILE_DATA = {
   name: 'João Victor Costa',
+  email: 'joaovictorcosta.dev@gmail.com',
+  whatsappDisplay: '+55 (62) 99254-3166',
+  linkedinHandle: 'in/jvcostadev',
   techStack: [
     'Laravel',
     'Angular',
